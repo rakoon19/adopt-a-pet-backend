@@ -1,0 +1,20 @@
+{
+  "name": "adopt-a-pet-backend",
+  "version": "1.0.0",
+  "description": "it's a fullstack website for cat adoption. Users can adopt and can sell the cat through the website along sharing the information about the pet and seller and user who's gonna adapt it.",
+  "license": "ISC",
+  "author": "rakoon",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "common-js": "^0.3.8",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongodb": "^7.2.0",
+    "nodemon": "^3.1.14"
+  }
+}
