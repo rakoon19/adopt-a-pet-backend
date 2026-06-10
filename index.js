@@ -7,7 +7,10 @@ const port = process.env.PORT || 5000;
 const uri  = process.env.MONGO_URI || "mongodb://adopt-a-pet:f5HWHXihfwXgcMP4@ac-qvgzn8x-shard-00-00.73lq38l.mongodb.net:27017,ac-qvgzn8x-shard-00-01.73lq38l.mongodb.net:27017,ac-qvgzn8x-shard-00-02.73lq38l.mongodb.net:27017/?ssl=true&replicaSet=atlas-4355l9-shard-0&authSource=admin&appName=Cluster0";
 
 // ✅ Middleware MUST come before routes
-app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:3000',
+  credentials: true,
+}));
 app.use(express.json());
 
 const client = new MongoClient(uri, {
