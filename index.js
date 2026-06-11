@@ -1,14 +1,15 @@
 const express = require('express');
 const cors = require('cors');
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
+require('dotenv').config()
 
 const app  = express();
-const port = process.env.PORT || 5000;
-const uri  = process.env.MONGO_URI || "mongodb://adopt-a-pet:f5HWHXihfwXgcMP4@ac-qvgzn8x-shard-00-00.73lq38l.mongodb.net:27017,ac-qvgzn8x-shard-00-01.73lq38l.mongodb.net:27017,ac-qvgzn8x-shard-00-02.73lq38l.mongodb.net:27017/?ssl=true&replicaSet=atlas-4355l9-shard-0&authSource=admin&appName=Cluster0";
+const port = `${process.env.PORT}`;
+const uri  = `${process.env.MONGO_URI}`;
 
 // ✅ Middleware MUST come before routes
 app.use(cors({
-  origin: 'http://localhost:3000',
+  origin: process.env.FRONTEND_DOMAIN,
   credentials: true,
 }));
 app.use(express.json());
